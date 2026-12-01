@@ -52,6 +52,14 @@ removed. -->
 - `mise.toml` and `mise.lock` pin every tool the gate runs (ADR-0043 in core);
   run `mise install` to get those versions. Change a pin only with `mise lock`,
   in a commit of its own.
+- Changelog fragments are an opt-in pilot: `changelog.d/README.md` defines the
+  filename and heading grammar, `.github/changelog.json` declares each stream,
+  and `.github/workflows/changelog.yml` is advisory, read-only and never a
+  required status. Keep agent names and handles out of fragment paths and
+  content; use a role or a model id. An owner or designated maintainer may
+  apply `no-changelog` to a non-user-visible change with one sentence of
+  rationale; no author or bot is exempt by identity. The template itself
+  configures no stream.
 
 **Test reliability.** No sleeps for timing (wait on a condition or inject a
 clock). No network and no wall clock in unit tests (inject them). A flaky test
