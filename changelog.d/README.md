@@ -134,3 +134,14 @@ creates tags, publishes releases or removes fragments.
 
 `make changelog-check` is the strict local proof; `make ci` is the advisory
 integration.
+
+The advisory workflow runs on `opened`, `synchronize`, `reopened`,
+`labeled`, `unlabeled` and `merge_group`. The job-level guard makes an
+`opened`, `synchronize` or `reopened` run start normally, and a `labeled` or
+`unlabeled` run start only for the exact `no-changelog` label. An unrelated
+label such as `ready-for-human` settles as a skipped job with no runner; the
+concurrency group includes the event action so that label-only run cannot
+cancel a meaningful check. A merge group validates its combined base and head
+without assuming a pull-request label list. If a runner-free skipped run still
+races repository label triage, report it before adding a required status or
+changing rules.

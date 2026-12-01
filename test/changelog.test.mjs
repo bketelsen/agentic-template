@@ -524,3 +524,16 @@ test("path comparison is locale independent", () => {
   assert.equal(comparePaths("a", "Z"), 1);
   assert.equal(comparePaths("a", "a"), 0);
 });
+
+
+test("advisory workflow limits label events and keeps meaningful checks", () => {
+  const workflow = readFileSync(join(repo, ".github/workflows/changelog.yml"), "utf8");
+  for (const event of ["opened", "synchronize", "reopened", "labeled", "unlabeled"]) {
+    assert.ok(workflow.includes(`types: [opened, synchronize, reopened, labeled, unlabeled]`) || workflow.includes(event), event);
+  }
+  assert.match(workflow, /merge_group:\s*\n\s*types: \[checks_requested\]/);
+  assert.match(workflow, /github\.event\.action == 'opened'/);
+  assert.match(workflow, /github\.event\.label\.name == 'no-changelog'/);
+  assert.match(workflow, /concurrency:/);
+  assert.match(workflow, /group: changelog-.*github\.event\.action/);
+});
