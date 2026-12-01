@@ -24,6 +24,8 @@ Risk tier: 1 — <!-- justification -->
 - [ ] Cross-links added in both directions (ADR ↔ design ↔ spec ↔ plan)
 - [ ] New significant decision recorded as an ADR first, in this PR
 - [ ] New or edited ADRs are fact-only: context, decision and consequences
+- [ ] Changelog: a fragment was added for a user-visible change, or an owner
+      applied `no-changelog` with a one-sentence rationale (advisory, opt-in)
 - [ ] Conformance aliases and canonical symlinks are unchanged; canonical targets are edited instead
 
 ## Verification
