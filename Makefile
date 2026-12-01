@@ -13,7 +13,9 @@ check: verify
 ci: verify
 	@if [ -n "$(BASE)" ]; then node scripts/check-corrections.mjs --base "$(BASE)"; fi
 	@echo "==> changelog fragments (advisory)"
-	@node scripts/changelog.mjs check --manifest .github/changelog.json --base "$(BASE)" --head HEAD --event local --advisory || echo "changelog advisory check failed; this is advisory only"
+	@if [ -n "$(BASE)" ]; then \
+		node scripts/changelog.mjs check --manifest .github/changelog.json --base "$(BASE)" --head HEAD --event local --advisory || echo "changelog advisory check failed; this is advisory only"; \
+	else echo "changelog: BASE is empty; advisory range skipped"; fi
 
 ## changelog-check: Strict local check of changelog fragments against BASE
 changelog-check:
