@@ -27,6 +27,7 @@ Docs are split by the question they answer:
 
 ### Design
 
+- [Product vision](design/vision.md) — intended users, experience and scope
 - [Agent-ready repository](design/agent-ready-repository.md)
 
 ### Specs
