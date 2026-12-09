@@ -143,7 +143,9 @@ category's `TEMPLATE.md`** and follows its structure:
   draft status. A new org-wide rule goes in a core ADR listed in
   `docs/org-adrs.md`; a new project rule goes in a new ADR.
 - `docs/design/` — how it fits together. Living; updated in place to match
-  reality.
+  reality. The [product vision](docs/design/vision.md) is the starting document
+  for intended users, outcomes and scope. For product discovery, read the
+  approved vision and cite the user benefit of a proposed change.
 - `docs/specs/` — exact contracts. Change only alongside implementing code.
 - `docs/plans/` — order of work. Phases with "Done when" outcomes.
 
