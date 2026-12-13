@@ -67,3 +67,7 @@ file. A core update is a copy from the pinned core commit, not a manual edit.
 - Corrections surface rationale: [frostyard/core docs/adr/0018-org-wide-agent-instruction-and-knowledge-surfaces.md](https://github.com/frostyard/core/blob/main/docs/adr/0018-org-wide-agent-instruction-and-knowledge-surfaces.md)
 - Verify triad rationale: [frostyard/core docs/adr/0044-expose-the-make-gate-triad-in-every-repository.md](https://github.com/frostyard/core/blob/main/docs/adr/0044-expose-the-make-gate-triad-in-every-repository.md)
 - Amended in part by: [core ADR-0081](https://github.com/frostyard/core/blob/main/docs/adr/0081-store-each-correction-in-a-file-of-its-own.md)
+  (note, 2026-12-12: each correction is 1 file in `.memory/corrections/`, not a
+  line of `.memory/corrections.jsonl`)
+- Note, 2026-12-12: the pull request template names the risk tiers low, medium
+  and high; "tier 3" above is the high tier

@@ -1,9 +1,7 @@
-# Changelog fragments (opt-in pilot)
+# Changelog fragments (opt-in add-on)
 
-This directory is the opt-in home of release-note fragments. A repository
-created from this template has no streams configured and no release writes:
-the template itself is a documentation and tooling example, not a release
-stream.
+This directory holds release-note fragments. The add-on starts with no streams
+configured, and it never writes a release.
 
 ## Grammar
 
@@ -34,8 +32,8 @@ attribution.
 
 ## Stream manifest
 
-`.github/changelog.json` is a small declarative manifest. The template ships
-with no streams, so the advisory checker is inert until a project opts in.
+`.github/changelog.json` is a small declarative manifest. It starts with no
+streams, so the advisory checker is inert until you add one.
 Add one entry per stream:
 
 ```json
@@ -120,15 +118,13 @@ then by path, and writes deterministic Markdown plus the consumed-path
 manifest. An empty range renders an empty file. The caller, not this script,
 creates tags, publishes releases or removes fragments.
 
-## Enable the advisory workflow
+## Turn it on
 
 1. Add at least one stream to `.github/changelog.json`.
-2. Copy `.github/workflows/changelog.yml` into the repository, keeping every
-   action pinned to a full commit SHA.
-3. Create the `no-changelog` label in repository settings. This is a
+2. Create the `no-changelog` label in repository settings. This is a
    documentation-only bootstrap: do not make the workflow a required status
    during the pilot, and do not grant it write permissions or secrets.
-4. Keep `make changelog-check` available for a strict local run. `make ci`
+3. Keep `make changelog-check` available for a strict local run. `make ci`
    runs the same checker in advisory mode so a policy finding never changes an
    existing required result.
 

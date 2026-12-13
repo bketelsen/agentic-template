@@ -7,13 +7,13 @@ latest base branch. Reviews apply the repository's docs and PR rules. -->
 
 ## Risk tier
 
-Declare the highest applicable tier, never lower. A `risk:high` label (a path in `.github/risk-paths.json` at L1 or L2) means tier 3. A project can replace this scale in an ADR.
+Declare the highest applicable tier, never lower. A `risk:high` label (a path in `.github/risk-paths.json` at L1 or L2) means the high tier. A project can replace this scale in an ADR.
 
-Level: `level:L1` to `level:L4` — core computes it from the matched globs, `default_level` and the org floors, and it never lowers a level label. At L1, name each matched path in this body and say why the change is safe.
+Level: `level:L1` (strictest) to `level:L4` — core computes it from the matched globs, `default_level` and the org floors, and it never lowers a level label. At L1, name each matched path in this body and say why the change is safe.
 
-Scale: 1 low = docs, tests, comments; 2 medium = behaviour change in code; 3 high = security, data loss, releases or publishing, CI and permissions, or any `risk:high` label.
+Tiers: **low** = docs, tests, comments; **medium** = behaviour change in code; **high** = security, data loss, releases or publishing, CI and permissions, or any `risk:high` label.
 
-Risk tier: 1 — <!-- justification -->
+Risk tier: low / medium / high — <!-- keep one and justify it -->
 
 ## Docs housekeeping
 
@@ -24,8 +24,8 @@ Risk tier: 1 — <!-- justification -->
 - [ ] Cross-links added in both directions (ADR ↔ design ↔ spec ↔ plan)
 - [ ] New significant decision recorded as an ADR first, in this PR
 - [ ] New or edited ADRs are fact-only: context, decision and consequences
-- [ ] Changelog: a fragment was added for a user-visible change, or an owner
-      applied `no-changelog` with a one-sentence rationale (advisory, opt-in)
+- [ ] Changelog add-on, if installed: a fragment for a user-visible change, or
+      an owner applied `no-changelog` with a one-sentence rationale
 - [ ] Conformance aliases and canonical symlinks are unchanged; canonical targets are edited instead
 
 ## Verification

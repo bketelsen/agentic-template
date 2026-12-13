@@ -18,13 +18,14 @@ A GitHub template for repositories that LLM agents build and maintain, for maint
 | `mise.toml`, `mise.lock` | Pinned tool versions |
 | `scripts/` | Template and corrections validation scripts |
 | `test/` | Node.js fixtures and gate tests |
+| `addons/` | Optional extras, installed by hand: [changelog fragments](addons/changelog/README.md) |
 | `.memory/` | The corrections inbox: 1 file per record in `.memory/corrections/` |
 | `.github/` | Risk paths, dependabot settings, pull request guidance and workflows |
 | `LICENSE`, `SECURITY.md` | License text and private vulnerability reporting |
 
 ## Use
 
-1. Click **Use this template** on GitHub, or run `gh repo create myproject --template bketelsen/agentic-template`.
+1. Click **Use this template** on GitHub, or run `gh repo create myproject --private --template bketelsen/agentic-template` (or `--public`).
 2. In `AGENTS.md`, replace the title and intro, then fill in the commented placeholder sections as the project takes shape. Put project checks behind `make verify` in the `Makefile`; CI runs the gate.
 3. Set the dates in `docs/adr/0001`, `0002` and `0003` to today; these ADRs are pre-accepted because this template implements them.
 4. Set the copyright holder and year in `LICENSE`. Keep MIT unless the project inherits GPL-3.0.
@@ -35,7 +36,8 @@ A GitHub template for repositories that LLM agents build and maintain, for maint
 9. Write the first real ADR, `0004`, for the first significant choice — language, framework or storage — and continue for later choices.
 10. Write `README.md` for the new project from core's [frostyard-readme skill](https://github.com/frostyard/core/blob/main/.agents/skills/frostyard-readme/SKILL.md) and [core ADR-0072](https://github.com/frostyard/core/blob/main/docs/adr/0072-write-every-readme-to-one-standard.md). Run its checker, `check-readme.mjs`, until it prints `ok`. Update [docs/design/agent-ready-repository.md](docs/design/agent-ready-repository.md) when the project changes its structure.
 11. Draft the [product vision](docs/design/vision.md) from existing evidence. Bring open questions to the product owner and record their approval before treating the draft as product direction. Link the approved vision from the project README.
-12. Complete the repository admin steps for the labels, ruleset, private vulnerability reporting and risk paths in [docs/new-repository.md](docs/new-repository.md).
+12. Delete any record files in `.memory/corrections/` and keep an empty `.gitkeep` there: they are the template's history, not yours. Push this before you add the branch ruleset, because pull request CI refuses to remove a record.
+13. Complete the repository admin steps for the labels, ruleset, private vulnerability reporting and risk paths in [docs/new-repository.md](docs/new-repository.md).
 
 The full checklist is core's [repository baseline spec](https://github.com/frostyard/core/blob/main/docs/specs/repository-baseline.md).
 
