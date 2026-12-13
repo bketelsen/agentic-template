@@ -50,7 +50,8 @@ each add a record add 2 different files, so they do not conflict.
   Learn station).
 
 This repository has 1 form: the folder. The old single file does not come
-back. Its records moved here as `legacy-` record files.
+back. The template ships with no records, so a new repository starts with an
+empty inbox.
 
 ## Tools
 
