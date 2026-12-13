@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -65,4 +65,61 @@ test("the changelog add-on never overwrites a file", { skip }, (t) => {
   assert.match(result.stderr, /already present: changelog\.mk/);
   assert.equal(readFileSync(join(root, "changelog.mk"), "utf8"), "mine\n");
   assert.equal(existsSync(join(root, "scripts", "changelog.mjs")), false);
+});
+
+// Every path below the fixture, to show that a refused install changed nothing.
+const tree = (root) => readdirSync(root, { recursive: true }).sort();
+
+test("the changelog add-on takes quoted pins from any workflow", { skip }, (t) => {
+  const root = fixture(t);
+  writeFileSync(join(root, ".github", "workflows", "ci.yml"), "jobs: {}\n", "utf8");
+  writeFileSync(join(root, ".github", "workflows", "other.yaml"), [
+    "jobs:",
+    "  build:",
+    "    steps:",
+    `      - uses: "actions/checkout@${sha}" # v9.0.0`,
+    `      - 'uses': 'jdx/mise-action@${sha}' # v9.0.0`,
+    "",
+  ].join("\r\n"), "utf8");
+
+  const installed = install(root);
+  assert.equal(installed.status, 0, installed.stderr);
+
+  const workflow = readFileSync(join(root, ".github", "workflows", "changelog.yml"), "utf8");
+  assert.deepEqual(
+    [...workflow.matchAll(/uses: (\S+)@([0-9a-f]{40}) # (\S+)/g)].map((match) => match.slice(1)),
+    [["actions/checkout", sha, "v9.0.0"], ["jdx/mise-action", sha, "v9.0.0"]],
+  );
+});
+
+test("the changelog add-on installs nothing when a file blocks a directory", { skip }, (t) => {
+  const root = fixture(t);
+  writeFileSync(join(root, "changelog.d"), "mine\n", "utf8");
+  const before = tree(root);
+
+  const refused = install(root);
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /changelog\.d is not a directory; nothing changed/);
+  assert.deepEqual(tree(root), before);
+
+  rmSync(join(root, "changelog.d"));
+  const retried = install(root);
+  assert.equal(retried.status, 0, retried.stderr);
+});
+
+// Root ignores file modes, so the failure cannot be provoked there.
+const skipModes = skip || (process.getuid?.() === 0 ? "file modes do not stop root" : false);
+
+test("the changelog add-on removes its files when a write fails", { skip: skipModes }, (t) => {
+  const root = fixture(t);
+  const locked = join(root, "test");
+  mkdirSync(locked);
+  chmodSync(locked, 0o500);
+  t.after(() => existsSync(locked) && chmodSync(locked, 0o700));
+  const before = tree(root);
+
+  const failed = install(root);
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /nothing changed/);
+  assert.deepEqual(tree(root), before);
 });

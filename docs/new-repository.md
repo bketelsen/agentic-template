@@ -2,10 +2,6 @@
 
 [Back to the README](../README.md).
 
-Before step 2, delete any record files in `.memory/corrections/`, keep an empty
-`.gitkeep` there, and push to the default branch. After that, `make ci
-BASE=<ref>`, which CI runs on pull requests, refuses to remove a record.
-
 1. Create the 5 labels:
 
    ```sh

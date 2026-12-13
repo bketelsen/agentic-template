@@ -36,8 +36,7 @@ A GitHub template for repositories that LLM agents build and maintain, for maint
 9. Write the first real ADR, `0004`, for the first significant choice — language, framework or storage — and continue for later choices.
 10. Write `README.md` for the new project from core's [frostyard-readme skill](https://github.com/frostyard/core/blob/main/.agents/skills/frostyard-readme/SKILL.md) and [core ADR-0072](https://github.com/frostyard/core/blob/main/docs/adr/0072-write-every-readme-to-one-standard.md). Run its checker, `check-readme.mjs`, until it prints `ok`. Update [docs/design/agent-ready-repository.md](docs/design/agent-ready-repository.md) when the project changes its structure.
 11. Draft the [product vision](docs/design/vision.md) from existing evidence. Bring open questions to the product owner and record their approval before treating the draft as product direction. Link the approved vision from the project README.
-12. Delete any record files in `.memory/corrections/` and keep an empty `.gitkeep` there: they are the template's history, not yours. Push this before you add the branch ruleset, because pull request CI refuses to remove a record.
-13. Complete the repository admin steps for the labels, ruleset, private vulnerability reporting and risk paths in [docs/new-repository.md](docs/new-repository.md).
+12. Complete the repository admin steps for the labels, ruleset, private vulnerability reporting and risk paths in [docs/new-repository.md](docs/new-repository.md).
 
 The full checklist is core's [repository baseline spec](https://github.com/frostyard/core/blob/main/docs/specs/repository-baseline.md).
 
