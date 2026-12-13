@@ -67,6 +67,30 @@ test("the changelog add-on never overwrites a file", { skip }, (t) => {
   assert.equal(existsSync(join(root, "scripts", "changelog.mjs")), false);
 });
 
+test("the changelog add-on ignores uses: text inside a run script", { skip }, (t) => {
+  const root = fixture(t);
+  const other = "fedcba9876543210fedcba9876543210fedcba98";
+  const ci = join(root, ".github", "workflows", "ci.yml");
+  writeFileSync(ci, `${readFileSync(ci, "utf8")}${[
+    "      - run: |",
+    "          cat <<'EXAMPLE'",
+    `          - uses: actions/checkout@${other} # v1.0.0`,
+    "",
+    "          EXAMPLE",
+    "      - name: folded",
+    "        run: >- # joined into 1 line",
+    `          uses: jdx/mise-action@${other} # v1.0.0`,
+    "",
+  ].join("\n")}`, "utf8");
+
+  const installed = install(root);
+  assert.equal(installed.status, 0, installed.stderr);
+
+  const workflow = readFileSync(join(root, ".github", "workflows", "changelog.yml"), "utf8");
+  assert.equal(workflow.includes(other), false);
+  assert.equal(workflow.split(sha).length - 1, 2);
+});
+
 // Every path below the fixture, to show that a refused install changed nothing.
 const tree = (root) => readdirSync(root, { recursive: true }).sort();
 

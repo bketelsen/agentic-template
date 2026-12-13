@@ -26,6 +26,25 @@ function readPin(line) {
   return action ? { key: match[1], action, value, comment: match[3] ?? "" } : null;
 }
 
+// The lines that are YAML structure: text under a `key: |` or `key: >` scalar
+// is what a step runs, never a pin. Same rule as structureLines() in
+// scripts/check-template.mjs.
+function structureLines(text) {
+  const lines = [];
+  let blockIndent = -1;
+  for (const line of text.split(/\r?\n/)) {
+    const indent = line.length - line.trimStart().length;
+    const blank = line.trim() === "";
+    if (blockIndent >= 0) {
+      if (blank || indent > blockIndent) continue;
+      blockIndent = -1;
+    }
+    lines.push(line);
+    if (!blank && /^\s*(?:-\s+)?[\w.-]+:[ \t]+[|>][-+0-9]*[ \t]*(?:#.*)?$/.test(line)) blockIndent = indent;
+  }
+  return lines;
+}
+
 // The files whose pins the gate compares: workflows and composite actions.
 function pinFiles(directory, isPinFile) {
   if (!existsSync(directory)) return [];
@@ -41,7 +60,7 @@ function currentPins() {
     ...pinFiles(join(root, ".github", "workflows"), (name) => /\.ya?ml$/.test(name)),
     ...pinFiles(join(root, ".github", "actions"), (name) => /^action\.ya?ml$/.test(name)),
   ];
-  const lines = files.flatMap((file) => readFileSync(file, "utf8").replace(/^\uFEFF/, "").split(/\r?\n/));
+  const lines = files.flatMap((file) => structureLines(readFileSync(file, "utf8").replace(/^\uFEFF/, "")));
   return new Map(lines.map(readPin).filter(Boolean).map((pin) => [pin.action, pin]));
 }
 
