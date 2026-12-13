@@ -21,7 +21,7 @@ them rather than improvising, whichever agent you are:
 
 <!-- One bullet per skill: **When to use it** → [.agents/skills/<name>/SKILL.md].
 Add a skill whenever you find yourself re-explaining a multi-step procedure.
-Start from .agents/skills/TEMPLATE/SKILL.md. -->
+Start from a copy of .agents/skills/SKILL.template.md. -->
 
 - *(none yet — add the first one when a procedure repeats)*
 
@@ -52,14 +52,9 @@ removed. -->
 - `mise.toml` and `mise.lock` pin every tool the gate runs (ADR-0043 in core);
   run `mise install` to get those versions. Change a pin only with `mise lock`,
   in a commit of its own.
-- Changelog fragments are an opt-in pilot: `changelog.d/README.md` defines the
-  filename and heading grammar, `.github/changelog.json` declares each stream,
-  and `.github/workflows/changelog.yml` is advisory, read-only and never a
-  required status. Keep agent names and handles out of fragment paths and
-  content; use a role or a model id. An owner or designated maintainer may
-  apply `no-changelog` to a non-user-visible change with one sentence of
-  rationale; no author or bot is exempt by identity. The template itself
-  configures no stream.
+- Changelog fragments are an opt-in add-on: see
+  [addons/changelog/README.md](addons/changelog/README.md). Once installed,
+  `changelog.d/README.md` holds its rules.
 
 **Test reliability.** No sleeps for timing (wait on a condition or inject a
 clock). No network and no wall clock in unit tests (inject them). A flaky test
@@ -73,16 +68,11 @@ when no test can catch it. The same PR adds 1 record file under
 `.memory/corrections/` (name `<date>-pr-<N>-<words>.json`; `evidence`: the PR
 and the review; `promoted_to`: the test or the rule). See `.memory/README.md`.
 
-**Risk paths.** `.github/risk-paths.json` is a level list (schema version 2):
-every glob carries a level, and a PR that touches one gets that level label from
-`.github/workflows/risk-paths.yml` (`level:L1` read every line, `level:L2` read
-the diff, `level:L3` skim, `level:L4` title and CI), plus `risk:high` at L1 and
-L2, which declares tier 3. Core computes the level from the matched globs, the
-`default_level` and the org floors, and it never lowers a level label that the
-PR already has. The same caller removes `ready-for-human` when the head moves
-after the label. Add a path when you add a file of that kind (signing, auth,
-publish, secrets, destructive operations, CI), with a `why` that names its
-category. The gate requires schema version 2.
+**Risk paths.** `.github/risk-paths.json` gives each glob a level, from `L1`
+(read every line) to `L4` (title and CI); `L1` and `L2` also add `risk:high`,
+which means the high risk tier. Add a path when you add a file of that kind
+(signing, auth, publish, secrets, destructive operations, CI), with a `why`
+that names its category. The gate requires schema version 2.
 
 **Vendored files.** `scripts/lib/risk-paths.mjs`,
 `scripts/lib/check-readme.mjs` and `scripts/check-corrections.mjs` are copies
@@ -116,23 +106,21 @@ starts, who tags, the version rule and its internal dependencies. -->
   created after it, never an existing one.
 - Who tags: nobody. Agents never tag, push tags or create a release.
 - Version rule: none.
-- Internal dependencies:
-  - frostyard/core's reusable workflow `.github/workflows/pr-triage.yml`,
-    pinned to a commit in
+- Internal dependencies (Dependabot bumps the action SHAs monthly; change a
+  `mise.toml` or `mise.lock` pin with `mise lock`):
+  - frostyard/core's reusable workflow `pr-triage.yml`, pinned in
     [`risk-paths.yml`](.github/workflows/risk-paths.yml).
-  - The 3 vendored core files, each with its core commit and sha256 pin in
-    `checkVendored()` of
-    [`scripts/check-template.mjs`](scripts/check-template.mjs):
-    `scripts/lib/risk-paths.mjs`, `scripts/lib/check-readme.mjs` and
-    `scripts/check-corrections.mjs`.
-  - The action SHAs in `.github/workflows/`, which Dependabot bumps monthly
-    ([`dependabot.yml`](.github/dependabot.yml)).
-  - The tool pins in `mise.toml` and `mise.lock`. Dependabot does not bump
-    them; change a pin with `mise lock` (see **Code conventions**).
+  - The 3 vendored core files (see **Vendored files**), each pinned by core
+    commit and sha256 in `checkVendored()` of
+    [`scripts/check-template.mjs`](scripts/check-template.mjs).
 - Who uses this repository: every repository created with **Use this
   template**. Each holds a copy, not a link.
 
-## Documentation rules (enforced)
+## Documentation rules
+
+`make verify` checks only 2 of these: each doc is in the `docs/README.md`
+index (and its links resolve), and each ADR that a design doc links links that
+design doc back. Check the rest yourself.
 
 Docs live in `docs/` in four categories. **Every new doc starts from its
 category's `TEMPLATE.md`** and follows its structure:

@@ -18,13 +18,14 @@ A GitHub template for repositories that LLM agents build and maintain, for maint
 | `mise.toml`, `mise.lock` | Pinned tool versions |
 | `scripts/` | Template and corrections validation scripts |
 | `test/` | Node.js fixtures and gate tests |
+| `addons/` | Optional extras, installed by hand: [changelog fragments](addons/changelog/README.md) |
 | `.memory/` | The corrections inbox: 1 file per record in `.memory/corrections/` |
 | `.github/` | Risk paths, dependabot settings, pull request guidance and workflows |
 | `LICENSE`, `SECURITY.md` | License text and private vulnerability reporting |
 
 ## Use
 
-1. Click **Use this template** on GitHub, or run `gh repo create myproject --template bketelsen/agentic-template`.
+1. Click **Use this template** on GitHub, or run `gh repo create myproject --private --template bketelsen/agentic-template` (or `--public`).
 2. In `AGENTS.md`, replace the title and intro, then fill in the commented placeholder sections as the project takes shape. Put project checks behind `make verify` in the `Makefile`; CI runs the gate.
 3. Set the dates in `docs/adr/0001`, `0002` and `0003` to today; these ADRs are pre-accepted because this template implements them.
 4. Set the copyright holder and year in `LICENSE`. Keep MIT unless the project inherits GPL-3.0.

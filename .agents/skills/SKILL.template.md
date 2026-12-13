@@ -7,8 +7,8 @@ description: One sentence saying what this skill produces and one sentence sayin
 
 <!--
 A skill is a repeatable procedure an agent should follow instead of
-improvising. Copy this directory, rename it, and register the skill with a
-bullet in AGENTS.md's Skills section. Keep steps concrete: name the commands,
+improvising. Copy this file to .agents/skills/<name>/SKILL.md, and register
+the skill with a bullet in AGENTS.md's Skills section. Keep steps concrete: name the commands,
 files, and checks. Link the design docs/specs that govern the steps rather
 than restating them.
 -->
